@@ -1,0 +1,32 @@
+{
+  "name": "DeliberateCode-System2-OverlayTemplate",
+  "owner": {
+    "name": "DeliberateCode",
+    "url": "https://github.com/DeliberateCode"
+  },
+  "metadata": {
+    "description": "Template for building System2 overlays — demonstrates every contribution type"
+  },
+  "plugins": [
+    {
+      "name": "overlay-template",
+      "version": "0.1.0",
+      "source": "./plugin",
+      "description": "System2 overlay template: canonical starter project demonstrating all contribution types (orchestrator, agents, spec, delegation, auxiliary agents, MCP, permissions).",
+      "author": {
+        "name": "DeliberateCode"
+      },
+      "homepage": "https://github.com/DeliberateCode/System2-OverlayTemplate",
+      "repository": "https://github.com/DeliberateCode/System2-OverlayTemplate",
+      "license": "MIT",
+      "keywords": [
+        "template",
+        "overlay",
+        "system2",
+        "starter",
+        "example"
+      ],
+      "category": "workflow"
+    }
+  ]
+}
