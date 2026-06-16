@@ -69,7 +69,9 @@ Edit these files with your overlay's name, description, and author:
 
 - `.claude-plugin/marketplace.json` — marketplace discovery
 - `plugin/.claude-plugin/plugin.json` — plugin manifest
-- `plugin/system2.overlay.json` — the `name`, `version`, `description`, and `tags` fields
+- `plugin/system2.overlay.json` — the `name`, `description`, and `tags` fields
+
+The version is managed separately: `VERSION` at the repo root is the single source of truth. Edit it, then run `make sync-version` to propagate it into all three manifests. Never hand-edit the `version` fields. See [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
 ### 4. Replace contribution content
 
@@ -168,7 +170,14 @@ System2-OverlayTemplate/
 │       └── post-edit-check.py          # Example PostToolUse hook script
 ├── tests/
 │   └── test_compose_smoke.py           # Composition smoke tests
+├── scripts/
+│   └── sync_version.py                 # Propagates VERSION into the three manifests
+├── .github/workflows/
+│   └── version-check.yml               # CI: fails if manifests drift from VERSION
+├── VERSION                             # Single source of truth for the overlay version
+├── Makefile                            # `make sync-version`, `make test`, `make clean`
 ├── CLAUDE.md                           # Development instructions
+├── CONTRIBUTING.md                     # Versioning and testing workflow
 ├── CHANGELOG.md
 ├── README.md
 └── LICENSE
