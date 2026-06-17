@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "overlay-template",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugin",
       "description": "System2 overlay template: canonical starter project demonstrating all contribution types (orchestrator, agents, spec, delegation, auxiliary agents, MCP, permissions).",
       "author": {

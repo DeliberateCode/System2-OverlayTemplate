@@ -22,7 +22,10 @@ plugin/                              # Installable unit (referenced by marketpla
 │   └── template-scout.md            # Non-pipeline agent with YAML frontmatter
 └── hooks/                           # Hook scripts referenced by the manifest
     └── post-edit-check.py           # Example PostToolUse hook (stdlib only)
+scripts/sync_version.py              # Propagates VERSION into the three manifests
 tests/                               # Smoke tests (compose against local System2)
+VERSION                              # Single source of truth for the overlay version
+Makefile                             # sync-version, test, clean targets
 ```
 
 ## Testing
@@ -39,6 +42,15 @@ Or with pytest:
 ```bash
 pytest tests/
 ```
+
+## Versioning
+
+`VERSION` at the repo root is the single source of truth. The three manifests
+(`.claude-plugin/marketplace.json`, `plugin/.claude-plugin/plugin.json`,
+`plugin/system2.overlay.json`) are kept in sync from it — never edit their `version`
+fields by hand. After editing `VERSION`, run `make sync-version` and commit the result.
+CI (`.github/workflows/version-check.yml`) runs `python3 scripts/sync_version.py --check`
+and fails if any manifest drifts. See CONTRIBUTING.md.
 
 ## Conventions
 

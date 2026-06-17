@@ -1,6 +1,6 @@
 {
   "name": "overlay-template",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Canonical template overlay demonstrating every System2 contribution type",
   "schema_version": "1.0.0",
   "tags": [
@@ -338,16 +338,22 @@
         "config": {
           "type": "stdio",
           "command": "echo",
-          "args": ["replace-with-your-mcp-server-command"]
+          "args": [
+            "replace-with-your-mcp-server-command"
+          ]
         },
-        "required_by": ["tmpl-advisory-example"]
+        "required_by": [
+          "tmpl-advisory-example"
+        ]
       }
     ],
     "permissions": [
       {
         "tool": "Bash(echo \"template-*\")",
         "reason": "Placeholder permission — replace with the actual tool pattern your overlay needs",
-        "required_by": ["tmpl-advisory-example"]
+        "required_by": [
+          "tmpl-advisory-example"
+        ]
       }
     ]
   }
