@@ -1,12 +1,22 @@
-name: Version Check
+name: Overlay checks
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
-  version-check:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - name: Check version sync
-        run: python3 scripts/sync_version.py --check
+          python-version: '3.11'
+      - run: python3 scripts/sync_version.py --check
+      - uses: actions/checkout@v4
+        with:
+          repository: DeliberateCode/System2
+          ref: 0dcf7be51f5890e72dbc6647899eaf41e67a0802 # v1.2.0 release commit
+          path: upstream-system2
+          persist-credentials: false
+      - run: make test
+        env:
+          SYSTEM2_ROOT: ${{ github.workspace }}/upstream-system2

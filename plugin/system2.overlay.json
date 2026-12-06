@@ -1,359 +1,85 @@
 {
   "name": "overlay-template",
-  "version": "0.1.1",
-  "description": "Canonical template overlay demonstrating every System2 contribution type",
+  "version": "0.2.0",
+  "description": "A portable worked example: plan, record, and review rollback evidence for changes to persisted data.",
   "schema_version": "1.0.0",
   "tags": [
-    "template",
-    "example"
+    "example",
+    "data-migration"
   ],
-  "compatibility": {
-    "known_conflicts": [],
-    "tested_with": [],
-    "review_when_combined_with_tags": []
-  },
   "contributions": {
     "orchestrator": {
       "principles": [
         {
-          "id": "tmpl-principle-placeholder",
+          "id": "rollback-principle",
           "content_file": "contributions/orchestrator/principle.md"
         }
       ],
       "gates": {
-        "1": {
+        "4": {
           "consultation": [
             {
-              "id": "tmpl-gate1-consultation",
-              "content_file": "contributions/orchestrator/gate1-consultation.md",
-              "phase": "pre-delegation"
-            }
-          ]
-        }
-      }
-    },
-    "delegation": {
-      "advisory_sources": [
-        {
-          "id": "tmpl-advisory-example",
-          "name": "Template advisory source",
-          "description": "Placeholder advisory source — replace with your domain-specific data source (database, API, MCP server, CLI tool)",
-          "resolution": "bash-cli"
-        }
-      ]
-    },
-    "agents": {
-      "executor": {
-        "prompt_sections": {
-          "safety_rules": [
-            {
-              "id": "tmpl-executor-safety",
-              "content_file": "contributions/agents/executor-safety.md",
-              "inline": true
-            }
-          ],
-          "implementation_discipline": [
-            {
-              "id": "tmpl-executor-discipline",
-              "content_file": "contributions/agents/executor-discipline.md",
-              "inline": false,
-              "summary": "Placeholder implementation discipline. Replace with your domain-specific coding standards and implementation constraints."
-            }
-          ],
-          "verification_rules": [
-            {
-              "id": "tmpl-executor-verification",
-              "content_file": "contributions/agents/executor-verification.md",
-              "inline": false,
-              "summary": "Placeholder verification rules. Replace with your domain-specific post-implementation checks."
-            }
-          ]
-        },
-        "tools": [
-          {
-            "tool_name": "WebSearch",
-            "justification": "Placeholder tool — replace with a tool your domain needs added to this agent's tool list"
-          }
-        ],
-        "hooks": [
-          {
-            "event": "PostToolUse",
-            "matcher": "Edit|Write",
-            "command": "hooks/post-edit-check.py"
-          }
-        ]
-      },
-      "code-reviewer": {
-        "prompt_sections": {
-          "review_criteria": [
-            {
-              "id": "tmpl-reviewer-checklist",
-              "content_file": "contributions/agents/reviewer-checklist.md",
-              "inline": false,
-              "summary": "Placeholder review checklist. Replace with your domain-specific review criteria and quality dimensions."
-            }
-          ],
-          "surface_area_delta": [
-            {
-              "id": "tmpl-reviewer-surface-area",
-              "content_file": "contributions/agents/reviewer-surface-area.md",
-              "inline": false,
-              "summary": "Placeholder surface-area tracking. Replace with your domain-specific metrics for tracking what changed."
-            }
-          ],
-          "simplification_criteria": [
-            {
-              "id": "tmpl-reviewer-simplification",
-              "content_file": "contributions/agents/reviewer-simplification.md",
-              "inline": false,
-              "summary": "Placeholder simplification criteria. Replace with your domain-specific patterns that indicate removable complexity."
-            }
-          ]
-        }
-      },
-      "design-architect": {
-        "prompt_sections": {
-          "design_constraints": [
-            {
-              "id": "tmpl-architect-constraints",
-              "content_file": "contributions/agents/architect-constraints.md",
-              "inline": false,
-              "summary": "Placeholder design constraints. Replace with your domain-specific architectural policies and design rules."
-            }
-          ],
-          "required_output_sections": [
-            {
-              "id": "tmpl-architect-sections",
-              "content_file": "contributions/agents/architect-sections.md",
-              "inline": false,
-              "summary": "Placeholder required output sections. Replace with sections your domain needs in every design document."
-            }
-          ]
-        }
-      },
-      "spec-coordinator": {
-        "prompt_sections": {
-          "required_context_sections": [
-            {
-              "id": "tmpl-spec-coordinator-context",
-              "content_file": "contributions/agents/spec-coordinator-context.md",
-              "inline": false,
-              "summary": "Placeholder context sections. Replace with domain-specific sections required in every spec/context.md."
-            }
-          ],
-          "style_requirements": [
-            {
-              "id": "tmpl-spec-coordinator-style",
-              "content_file": "contributions/agents/spec-coordinator-style.md",
-              "inline": false,
-              "summary": "Placeholder style requirements. Replace with your domain-specific framing and language conventions."
-            }
-          ]
-        }
-      },
-      "requirements-engineer": {
-        "prompt_sections": {
-          "guardrails": [
-            {
-              "id": "tmpl-requirements-guardrails",
-              "content_file": "contributions/agents/requirements-guardrails.md",
-              "inline": false,
-              "summary": "Placeholder requirements guardrails. Replace with your domain-specific constraints on how requirements should be written."
-            }
-          ],
-          "required_req_sections": [
-            {
-              "id": "tmpl-requirements-sections",
-              "content_file": "contributions/agents/requirements-sections.md",
-              "inline": false,
-              "summary": "Placeholder required sections. Replace with sections your domain needs in every spec/requirements.md."
-            }
-          ]
-        }
-      },
-      "task-planner": {
-        "prompt_sections": {
-          "planning_rules": [
-            {
-              "id": "tmpl-task-planner-rules",
-              "content_file": "contributions/agents/task-planner-rules.md",
-              "inline": false,
-              "summary": "Placeholder planning rules. Replace with your domain-specific task decomposition and ordering constraints."
-            }
-          ],
-          "task_fields": [
-            {
-              "id": "tmpl-task-planner-fields",
-              "content_file": "contributions/agents/task-planner-fields.md",
-              "inline": false,
-              "summary": "Placeholder task fields. Replace with additional per-task metadata fields your domain requires."
-            }
-          ]
-        }
-      },
-      "test-engineer": {
-        "prompt_sections": {
-          "verification_workflow": [
-            {
-              "id": "tmpl-test-engineer-workflow",
-              "content_file": "contributions/agents/test-engineer-workflow.md",
-              "inline": false,
-              "summary": "Placeholder verification workflow. Replace with your domain-specific verification steps and test strategies."
-            }
-          ],
-          "test_authoring_rules": [
-            {
-              "id": "tmpl-test-engineer-authoring",
-              "content_file": "contributions/agents/test-engineer-authoring.md",
-              "inline": false,
-              "summary": "Placeholder test authoring rules. Replace with your domain-specific test organization and coverage expectations."
-            }
-          ]
-        }
-      },
-      "security-sentinel": {
-        "prompt_sections": {
-          "threat_model_scope": [
-            {
-              "id": "tmpl-security-threat-scope",
-              "content_file": "contributions/agents/security-threat-scope.md",
-              "inline": false,
-              "summary": "Placeholder threat model scope. Replace with your domain-specific security boundaries and threat categories."
-            }
-          ]
-        }
-      },
-      "eval-engineer": {
-        "prompt_sections": {
-          "eval_guidance": [
-            {
-              "id": "tmpl-eval-guidance",
-              "content_file": "contributions/agents/eval-guidance.md",
-              "inline": false,
-              "summary": "Placeholder eval guidance. Replace with your domain-specific evaluation criteria and quality metrics."
-            }
-          ]
-        }
-      },
-      "docs-release": {
-        "prompt_sections": {
-          "writing_rules": [
-            {
-              "id": "tmpl-docs-writing",
-              "content_file": "contributions/agents/docs-writing.md",
-              "inline": false,
-              "summary": "Placeholder writing rules. Replace with your domain-specific documentation conventions and terminology."
-            }
-          ]
-        }
-      },
-      "repo-governor": {
-        "prompt_sections": {
-          "discovery_process": [
-            {
-              "id": "tmpl-governor-discovery",
-              "content_file": "contributions/agents/governor-discovery.md",
-              "inline": false,
-              "summary": "Placeholder discovery process. Replace with your domain-specific patterns to look for during repo survey."
-            }
-          ]
-        }
-      },
-      "postmortem-scribe": {
-        "prompt_sections": {
-          "postmortem_guardrails": [
-            {
-              "id": "tmpl-postmortem-guardrails",
-              "content_file": "contributions/agents/postmortem-guardrails.md",
-              "inline": false,
-              "summary": "Placeholder postmortem guardrails. Replace with your domain-specific incident analysis dimensions."
-            }
-          ]
-        }
-      },
-      "mcp-toolsmith": {
-        "prompt_sections": {
-          "design_rules": [
-            {
-              "id": "tmpl-mcp-design-rules",
-              "content_file": "contributions/agents/mcp-design-rules.md",
-              "inline": false,
-              "summary": "Placeholder MCP design rules. Replace with your domain-specific MCP tool design constraints."
+              "id": "rollback-plan-check",
+              "phase": "post-completion",
+              "content_file": "contributions/orchestrator/gate4.md"
             }
           ]
         }
       }
     },
     "spec": {
-      "context": {
-        "required_sections": [
-          {
-            "id": "tmpl-spec-domain-context",
-            "section_heading": "Domain Context",
-            "description": "Placeholder section — replace heading and description with a domain-specific section required in every spec/context.md (e.g., 'Domain Model Sketch', 'Integration Landscape')"
-          }
-        ]
-      },
-      "requirements": {
-        "required_sections": [
-          {
-            "id": "tmpl-spec-domain-requirements",
-            "section_heading": "Domain Constraints",
-            "description": "Placeholder section — replace with a domain-specific section required in every spec/requirements.md (e.g., 'Consistency Boundaries', 'Compliance Requirements')"
-          }
-        ]
-      },
-      "design": {
-        "required_sections": [
-          {
-            "id": "tmpl-spec-domain-design",
-            "section_heading": "Domain Architecture",
-            "description": "Placeholder section — replace with a domain-specific section required in every spec/design.md (e.g., 'Bounded Contexts', 'Data Flow Topology')"
-          }
-        ]
-      },
       "tasks": {
         "required_sections": [
           {
-            "id": "tmpl-spec-domain-tasks",
-            "section_heading": "Domain Task Dependencies",
-            "description": "Placeholder section — replace with a domain-specific section required in every spec/tasks.md (e.g., 'Cross-Module Dependencies', 'Migration Ordering')"
+            "id": "rollback-task-section",
+            "section_heading": "Rollback evidence",
+            "description": "For a persisted-data change, identify the recovery check and its expected observable result. Otherwise state why it does not apply."
           }
         ]
       }
     },
+    "delegation": {
+      "advisory_sources": [
+        {
+          "id": "rollback-existing-evidence",
+          "name": "Existing recovery evidence",
+          "description": "Relay relevant repository test or runbook references if available; distinguish prior results from checks run for this change.",
+          "resolution": "orchestrator-relay"
+        }
+      ]
+    },
+    "agents": {
+      "executor": {
+        "prompt_sections": {
+          "verification_rules": [
+            {
+              "id": "rollback-executor-evidence",
+              "content_file": "contributions/agents/executor-verification.md",
+              "inline": false,
+              "summary": "For a persisted-data change, report the recovery check, observed result and evidence location, or explain why the check was not run."
+            }
+          ]
+        }
+      },
+      "code-reviewer": {
+        "prompt_sections": {
+          "review_criteria": [
+            {
+              "id": "rollback-review-evidence",
+              "content_file": "contributions/agents/reviewer-checklist.md",
+              "inline": true
+            }
+          ]
+        }
+      }
+    },
     "auxiliary_agents": [
       {
-        "name": "template-scout",
-        "role": "Example auxiliary agent for delegating domain-specific queries away from orchestrator context",
+        "name": "rollback-scout",
+        "role": "Locate existing recovery checks and runbooks in the repository when their locations are unknown",
         "pipeline": false,
         "delegation_policy": "orchestrator_optional",
-        "agent_file": "agents/template-scout.md"
-      }
-    ],
-    "mcp_servers": [
-      {
-        "name": "template-server",
-        "description": "Placeholder MCP server — replace with your domain-specific tool server configuration",
-        "config": {
-          "type": "stdio",
-          "command": "echo",
-          "args": [
-            "replace-with-your-mcp-server-command"
-          ]
-        },
-        "required_by": [
-          "tmpl-advisory-example"
-        ]
-      }
-    ],
-    "permissions": [
-      {
-        "tool": "Bash(echo \"template-*\")",
-        "reason": "Placeholder permission — replace with the actual tool pattern your overlay needs",
-        "required_by": [
-          "tmpl-advisory-example"
-        ]
+        "agent_file": "agents/rollback-scout.md"
       }
     ]
   }

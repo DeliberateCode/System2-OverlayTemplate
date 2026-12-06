@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — Unreleased
+
+- Keep `plugin/` and its `overlay-template` identity, but replace placeholder behavior with a portable rollback-evidence starter for Claude Code, Pi, and Codex. Refreshing an existing lock/profile now selects this smaller example.
+- Move complete schema and anchor coverage to a separately composable `examples/schema-reference/` overlay. Distinguish runtime guidance from suggested or deferred host configuration.
+- Add shared author instructions and native usage guides. Test both overlays through the three shipped compiler entry points and pin the upstream System2 release in CI.
+
 ## 0.1.1 — 2026-06-15
 
 - Added VERSION-based version sync: `VERSION` at the repo root is the single source of

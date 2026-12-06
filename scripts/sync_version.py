@@ -13,6 +13,7 @@ ROOT = Path(__file__).parent.parent
 version = (ROOT / "VERSION").read_text().strip()
 
 MANIFESTS = [
+    (ROOT / "examples" / "schema-reference" / "system2.overlay.json", lambda d: d["version"], lambda d: d.update({"version": version})),
     (ROOT / "plugin" / "system2.overlay.json",        lambda d: d["version"],              lambda d: d.update({"version": version})),
     (ROOT / "plugin" / ".claude-plugin" / "plugin.json", lambda d: d["version"],           lambda d: d.update({"version": version})),
     (ROOT / ".claude-plugin" / "marketplace.json",    lambda d: d["plugins"][0]["version"], lambda d: d["plugins"][0].update({"version": version})),
