@@ -1,0 +1,360 @@
+{
+  "name": "schema-reference",
+  "version": "0.2.0",
+  "description": "Full overlay schema example: trace claims back to repository evidence. Host configuration declarations are illustrative only.",
+  "schema_version": "1.0.0",
+  "tags": [
+    "template",
+    "example"
+  ],
+  "compatibility": {
+    "known_conflicts": [],
+    "tested_with": [],
+    "review_when_combined_with_tags": []
+  },
+  "contributions": {
+    "orchestrator": {
+      "principles": [
+        {
+          "id": "tmpl-evidence-principle",
+          "content_file": "contributions/orchestrator/principle.md"
+        }
+      ],
+      "gates": {
+        "1": {
+          "consultation": [
+            {
+              "id": "tmpl-gate1-consultation",
+              "content_file": "contributions/orchestrator/gate1-consultation.md",
+              "phase": "pre-delegation"
+            }
+          ]
+        }
+      }
+    },
+    "delegation": {
+      "advisory_sources": [
+        {
+          "id": "tmpl-advisory-example",
+          "name": "Optional evidence index",
+          "description": "Consult an already configured evidence index for repository references when available. If absent, use existing local references and report the gap.",
+          "resolution": "mcp"
+        }
+      ]
+    },
+    "agents": {
+      "executor": {
+        "prompt_sections": {
+          "safety_rules": [
+            {
+              "id": "tmpl-executor-safety",
+              "content_file": "contributions/agents/executor-safety.md",
+              "inline": true
+            }
+          ],
+          "implementation_discipline": [
+            {
+              "id": "tmpl-executor-discipline",
+              "content_file": "contributions/agents/executor-discipline.md",
+              "inline": false,
+              "summary": "Tie each behavioral change to a named verification check."
+            }
+          ],
+          "verification_rules": [
+            {
+              "id": "tmpl-executor-verification",
+              "content_file": "contributions/agents/executor-verification.md",
+              "inline": false,
+              "summary": "Report which revision and fixture produced the observed result."
+            }
+          ]
+        },
+        "tools": [
+          {
+            "tool_name": "WebSearch",
+            "justification": "Illustrates declaring an optional lookup tool. Local evidence collection must not depend on it."
+          }
+        ],
+        "hooks": [
+          {
+            "event": "PostToolUse",
+            "matcher": "Edit|Write",
+            "command": "hooks/post-edit-check.py"
+          }
+        ]
+      },
+      "code-reviewer": {
+        "prompt_sections": {
+          "review_criteria": [
+            {
+              "id": "tmpl-reviewer-checklist",
+              "content_file": "contributions/agents/reviewer-checklist.md",
+              "inline": false,
+              "summary": "Trace claimed outcomes to inspectable evidence."
+            }
+          ],
+          "surface_area_delta": [
+            {
+              "id": "tmpl-reviewer-surface-area",
+              "content_file": "contributions/agents/reviewer-surface-area.md",
+              "inline": false,
+              "summary": "Identify new evidence formats that consumers must support."
+            }
+          ],
+          "simplification_criteria": [
+            {
+              "id": "tmpl-reviewer-simplification",
+              "content_file": "contributions/agents/reviewer-simplification.md",
+              "inline": false,
+              "summary": "Prefer one durable evidence record to divergent copies."
+            }
+          ]
+        }
+      },
+      "design-architect": {
+        "prompt_sections": {
+          "design_constraints": [
+            {
+              "id": "tmpl-architect-constraints",
+              "content_file": "contributions/agents/architect-constraints.md",
+              "inline": false,
+              "summary": "Identify provenance and retention requirements for evidence."
+            }
+          ],
+          "required_output_sections": [
+            {
+              "id": "tmpl-architect-sections",
+              "content_file": "contributions/agents/architect-sections.md",
+              "inline": false,
+              "summary": "Describe how readers can locate and interpret a recorded result."
+            }
+          ]
+        }
+      },
+      "spec-coordinator": {
+        "prompt_sections": {
+          "required_context_sections": [
+            {
+              "id": "tmpl-spec-coordinator-context",
+              "content_file": "contributions/agents/spec-coordinator-context.md",
+              "inline": false,
+              "summary": "List available evidence sources and their coverage gaps."
+            }
+          ],
+          "style_requirements": [
+            {
+              "id": "tmpl-spec-coordinator-style",
+              "content_file": "contributions/agents/spec-coordinator-style.md",
+              "inline": false,
+              "summary": "Distinguish observations from inferences."
+            }
+          ]
+        }
+      },
+      "requirements-engineer": {
+        "prompt_sections": {
+          "guardrails": [
+            {
+              "id": "tmpl-requirements-guardrails",
+              "content_file": "contributions/agents/requirements-guardrails.md",
+              "inline": false,
+              "summary": "Give each evidence requirement an observable acceptance condition."
+            }
+          ],
+          "required_req_sections": [
+            {
+              "id": "tmpl-requirements-sections",
+              "content_file": "contributions/agents/requirements-sections.md",
+              "inline": false,
+              "summary": "Specify the minimum information required to substantiate a result."
+            }
+          ]
+        }
+      },
+      "task-planner": {
+        "prompt_sections": {
+          "planning_rules": [
+            {
+              "id": "tmpl-task-planner-rules",
+              "content_file": "contributions/agents/task-planner-rules.md",
+              "inline": false,
+              "summary": "Schedule baseline capture before the change it will measure."
+            }
+          ],
+          "task_fields": [
+            {
+              "id": "tmpl-task-planner-fields",
+              "content_file": "contributions/agents/task-planner-fields.md",
+              "inline": false,
+              "summary": "Identify the verification check and evidence destination per task."
+            }
+          ]
+        }
+      },
+      "test-engineer": {
+        "prompt_sections": {
+          "verification_workflow": [
+            {
+              "id": "tmpl-test-engineer-workflow",
+              "content_file": "contributions/agents/test-engineer-workflow.md",
+              "inline": false,
+              "summary": "Compare observed and expected results under the same conditions."
+            }
+          ],
+          "test_authoring_rules": [
+            {
+              "id": "tmpl-test-engineer-authoring",
+              "content_file": "contributions/agents/test-engineer-authoring.md",
+              "inline": false,
+              "summary": "Use reproducible fixtures for evidence-producing tests."
+            }
+          ]
+        }
+      },
+      "security-sentinel": {
+        "prompt_sections": {
+          "threat_model_scope": [
+            {
+              "id": "tmpl-security-threat-scope",
+              "content_file": "contributions/agents/security-threat-scope.md",
+              "inline": false,
+              "summary": "Identify sensitive data in collected evidence and minimize retention."
+            }
+          ]
+        }
+      },
+      "eval-engineer": {
+        "prompt_sections": {
+          "eval_guidance": [
+            {
+              "id": "tmpl-eval-guidance",
+              "content_file": "contributions/agents/eval-guidance.md",
+              "inline": false,
+              "summary": "Record the evaluation dataset and scoring rule for each result."
+            }
+          ]
+        }
+      },
+      "docs-release": {
+        "prompt_sections": {
+          "writing_rules": [
+            {
+              "id": "tmpl-docs-writing",
+              "content_file": "contributions/agents/docs-writing.md",
+              "inline": false,
+              "summary": "Cite the verification record for release claims."
+            }
+          ]
+        }
+      },
+      "repo-governor": {
+        "prompt_sections": {
+          "discovery_process": [
+            {
+              "id": "tmpl-governor-discovery",
+              "content_file": "contributions/agents/governor-discovery.md",
+              "inline": false,
+              "summary": "Locate evidence conventions already used by the repository."
+            }
+          ]
+        }
+      },
+      "postmortem-scribe": {
+        "prompt_sections": {
+          "postmortem_guardrails": [
+            {
+              "id": "tmpl-postmortem-guardrails",
+              "content_file": "contributions/agents/postmortem-guardrails.md",
+              "inline": false,
+              "summary": "Separate confirmed events from unverified explanations."
+            }
+          ]
+        }
+      },
+      "mcp-toolsmith": {
+        "prompt_sections": {
+          "design_rules": [
+            {
+              "id": "tmpl-mcp-design-rules",
+              "content_file": "contributions/agents/mcp-design-rules.md",
+              "inline": false,
+              "summary": "Return source references and distinguish missing evidence from tool failure."
+            }
+          ]
+        }
+      }
+    },
+    "spec": {
+      "context": {
+        "required_sections": [
+          {
+            "id": "tmpl-spec-domain-context",
+            "section_heading": "Evidence sources",
+            "description": "Name the records available for this change and what each can establish."
+          }
+        ]
+      },
+      "requirements": {
+        "required_sections": [
+          {
+            "id": "tmpl-spec-domain-requirements",
+            "section_heading": "Evidence requirements",
+            "description": "Define what constitutes sufficient evidence for each claimed outcome."
+          }
+        ]
+      },
+      "design": {
+        "required_sections": [
+          {
+            "id": "tmpl-spec-domain-design",
+            "section_heading": "Evidence lifecycle",
+            "description": "Describe how results are recorded, located, retained, and retired."
+          }
+        ]
+      },
+      "tasks": {
+        "required_sections": [
+          {
+            "id": "tmpl-spec-domain-tasks",
+            "section_heading": "Evidence collection",
+            "description": "Map tasks to their verification checks and evidence destinations."
+          }
+        ]
+      }
+    },
+    "auxiliary_agents": [
+      {
+        "name": "template-scout",
+        "role": "Locate existing evidence without producing new observations",
+        "pipeline": false,
+        "delegation_policy": "orchestrator_optional",
+        "agent_file": "agents/template-scout.md"
+      }
+    ],
+    "mcp_servers": [
+      {
+        "name": "example-evidence-index",
+        "description": "Illustrative read-only evidence index; no server is supplied or installed.",
+        "config": {
+          "type": "stdio",
+          "command": "example-evidence-index",
+          "args": [
+            "serve"
+          ]
+        },
+        "required_by": [
+          "tmpl-advisory-example"
+        ]
+      }
+    ],
+    "permissions": [
+      {
+        "tool": "Read(docs/evidence/**)",
+        "reason": "Illustrates a read permission suggestion for local evidence documents.",
+        "required_by": [
+          "tmpl-advisory-example"
+        ]
+      }
+    ]
+  }
+}

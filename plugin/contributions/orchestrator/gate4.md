@@ -1,0 +1,1 @@
+Before requesting task-plan approval, check the Rollback evidence section. For a persisted-data change, ask which check will demonstrate recovery and what result is expected. If recovery is not possible, surface that limitation to the user rather than treating the plan as verified.

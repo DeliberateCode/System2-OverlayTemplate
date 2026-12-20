@@ -1,5 +1,1 @@
-After implementation, verify:
-- [Check 1]: describe a domain-specific post-implementation verification.
-- [Check 2]: describe a second check the executor should run before reporting completion.
-
-Replace with concrete verification steps relevant to your domain.
+For a persisted-data change, report the planned recovery check, its observed result, and the test or log location in your verification summary. If it was not run, say why and identify the remaining risk. Do not exercise a rollback against live data to obtain evidence.

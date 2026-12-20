@@ -1,7 +1,7 @@
 {
   "name": "overlay-template",
-  "description": "System2 overlay template: canonical starter project demonstrating all contribution types. Clone this repo and replace the placeholder content with your domain-specific guidance.",
-  "version": "0.1.1",
+  "description": "Portable System2 overlay starter: plan, record, and review rollback evidence for persisted-data changes.",
+  "version": "0.2.0",
   "author": {
     "name": "DeliberateCode",
     "url": "https://github.com/DeliberateCode"
