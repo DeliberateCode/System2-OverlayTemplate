@@ -28,11 +28,11 @@ Clone or fork the template. Follow the [authoring guide](docs/authoring.md) to c
 
 | Where a rule goes | Claude Code | Pi | Codex and Antigravity |
 |---|---|---|---|
-| Gate, principle, advisory source, required spec section | Composed `CLAUDE.md` instructions | Composed workflow prompt | Composed orchestrator skill |
-| Specialist prompt section | Full text or summary + local file pointer in delegation instructions | Full body in the workspace role skill handed to a Pi specialist | Full body in the workspace role skill provided to a Codex thread or Antigravity subagent |
-| Auxiliary role | `.claude/agents/<name>.md` | Additional role skill, body only | Additional role skill, body only |
+| Gate, principle, advisory source, required spec section | Composed `.system2/claude-code/orchestrator.md` | Composed workflow prompt | Composed orchestrator skill |
+| Specialist prompt section | Full text or summary + local file pointer in delegation instructions | Full body in the workspace role skill handed to a Pi specialist | Full body in a Codex role skill or Antigravity agent file |
+| Auxiliary role | `.claude/agents/<name>.md` | Additional role skill, body only | Codex role skill or Antigravity agent file |
 | Agent tool or hook declaration | Deferred | Deferred | Deferred |
-| MCP or permission declaration | Suggestion in `CLAUDE.md`, not registration | Deferred | Deferred |
+| MCP or permission declaration | Suggestion in the orchestrator, not registration | Deferred | Deferred |
 
 The host controls execution, tools, and trust. A required spec section is an instruction to the workflow, not a change to an existing spec or a programmatic check. Do not describe advisory guidance as enforced policy.
 

@@ -6,14 +6,14 @@ Each write request previews first. Review the files, contributions, and warnings
 
 ## Claude Code
 
-[Install System2 for Claude Code](https://github.com/DeliberateCode/System2/blob/main/docs/installation/claude-code.md), restart, run `/system2:init` in the target project and restart as instructed. Init is base-only; it's not how to apply or refresh the overlay.
+[Install System2 for Claude Code](https://github.com/DeliberateCode/System2/blob/main/docs/installation/claude-code.md), then restart Claude Code.
 
 ```text
 /system2:compose --dry-run /absolute/path/to/checkout/plugin
 /system2:compose /absolute/path/to/checkout/plugin
 ```
 
-After approval, start a fresh Claude Code session in the project and describe your task. The generated `CLAUDE.md` points to any non-inline guidance under `.system2/overlays/overlay-template/`; the auxiliary role is in `.claude/agents/`. System2 tracks this composition in `spec/overlay-manifest.lock`.
+After approval, start a fresh Claude Code session in the project and invoke `/system2:run <task>`. The composed `.system2/claude-code/orchestrator.md` points to any non-inline guidance under `.system2/overlays/overlay-template/`; the auxiliary role is in `.claude/agents/`. System2 tracks this composition in `spec/overlay-manifest.lock`.
 
 ```text
 /system2:doctor
@@ -22,7 +22,7 @@ After approval, start a fresh Claude Code session in the project and describe yo
 /system2:compose --uninstall overlay-template
 ```
 
-Removing the last overlay restores base System2 instructions. Do not compose into an unrelated, caller-maintained `CLAUDE.md` without reviewing and backing it up.
+Removing the last overlay returns Claude Code to the installed workflow.
 
 ## Pi
 
@@ -75,7 +75,7 @@ In an Antigravity conversation in the target project, preview and apply the star
 /system2-compose /absolute/path/to/checkout/plugin
 ```
 
-After approval, start a fresh conversation and invoke `/system2 <task>`. System2 reads `.system2/antigravity/skills/system2/SKILL.md` and uses the composed role guidance when delegating to native subagents.
+After approval, start a fresh conversation and invoke `/system2 <task>`. System2 reads `.system2/antigravity/skills/system2/SKILL.md` and uses `.system2/antigravity/agents/<role>.md` when delegating to native subagents.
 
 ```text
 /system2-doctor
