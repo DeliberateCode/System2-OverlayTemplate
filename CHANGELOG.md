@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — Unreleased
+## 0.2.0 — 2026-12-27
 
 - Keep `plugin/` and its `overlay-template` identity, but replace placeholder behavior with a portable rollback-evidence starter for Claude Code, Pi, Codex, and Antigravity (`agy`). Refreshing an existing lock/profile now selects this smaller example.
 - Move complete schema and anchor coverage to a separately composable `examples/schema-reference/` overlay. Distinguish runtime guidance from suggested or deferred host configuration.
