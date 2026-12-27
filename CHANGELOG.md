@@ -2,9 +2,9 @@
 
 ## 0.2.0 — Unreleased
 
-- Keep `plugin/` and its `overlay-template` identity, but replace placeholder behavior with a portable rollback-evidence starter for Claude Code, Pi, and Codex. Refreshing an existing lock/profile now selects this smaller example.
+- Keep `plugin/` and its `overlay-template` identity, but replace placeholder behavior with a portable rollback-evidence starter for Claude Code, Pi, Codex, and Antigravity (`agy`). Refreshing an existing lock/profile now selects this smaller example.
 - Move complete schema and anchor coverage to a separately composable `examples/schema-reference/` overlay. Distinguish runtime guidance from suggested or deferred host configuration.
-- Add shared author instructions and native usage guides. Test both overlays through the three shipped compiler entry points and pin the upstream System2 release in CI.
+- Add shared author instructions and native usage guides. Test both overlays through all four compiler entry points and pin CI to System2 1.6.3.
 
 ## 0.1.1 — 2026-06-15
 
