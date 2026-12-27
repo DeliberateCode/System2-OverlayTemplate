@@ -1,22 +1,22 @@
 # System2 Overlay Template
 
-Write one overlay for [System2](https://github.com/DeliberateCode/System2) and use it from **Claude Code, Pi, or Codex**. An overlay is a directory containing `system2.overlay.json` and the files it references. System2 composes that source into the workflow and role instructions used by the chosen harness. It does not install new permissions or replace the base gates.
+Write one overlay for [System2](https://github.com/DeliberateCode/System2) and use it from **Claude Code, Pi, Codex, or Antigravity (`agy`)**. An overlay is a directory containing `system2.overlay.json` and the files it references. System2 composes that source into the workflow and role instructions used by the chosen harness. It does not install new permissions or replace the base gates.
 
 ## Start here
 
 | Directory | Use it for |
 |---|---|
-| [`plugin/`](plugin/system2.overlay.json) | **Start a new overlay here.** A small, working example for changes to persisted data. Every declared contribution is delivered by all three harnesses. |
+| [`plugin/`](plugin/system2.overlay.json) | **Start a new overlay here.** A small, working example for changes to persisted data. Every declared contribution is delivered by all four harnesses. |
 | [`examples/schema-reference/`](examples/schema-reference/README.md) | Look up an example of every contribution type and all 22 anchors across the 13 pipeline roles. This is a **separate** composable overlay, including intentionally deferred host configuration examples. |
 
 The starter follows one rule through a change: **a rollback plan is not evidence that recovery works**. Gate 4 checks the plan before approval. The executor records the observed recovery result (or says why the check was not run); the reviewer compares it with the plan. An optional read-only scout locates existing evidence. There is no rollback hook and no permission grant.
 
 ### Try it
 
-1. Install **System2** for your harness. Obtain this repository as a local directory; Pi and Codex need neither a separate overlay package nor a Claude plugin installation.
+1. Install **System2** for your harness. Obtain this repository as a local directory; Pi, Codex, and Antigravity need neither a separate overlay package nor a Claude plugin installation.
 2. Open a **disposable target project**, not the template checkout. Preview the **absolute path to `plugin/`**, not the repository root:
 
-   | Claude Code | Pi | Codex |
+   | Claude Code | Pi and Antigravity | Codex |
    |---|---|---|
    | `/system2:compose --dry-run /path/to/checkout/plugin` | `/system2-compose --dry-run /path/to/checkout/plugin` | `$system2:system2-compose --dry-run /path/to/checkout/plugin` |
 
@@ -26,13 +26,13 @@ The starter follows one rule through a change: **a rollback plan is not evidence
 
 Clone or fork the template. Follow the [authoring guide](docs/authoring.md) to change the identity, write your domain rules, choose anchors, and test the result. Copy only the contributions you need. The starter's `plugin/` path also remains the installable unit for the optional Claude marketplace wrapper.
 
-| Where a rule goes | Claude Code | Pi | Codex |
+| Where a rule goes | Claude Code | Pi | Codex and Antigravity |
 |---|---|---|---|
-| Gate, principle, advisory source, required spec section | Composed `CLAUDE.md` instructions | Composed workflow prompt | Composed orchestrator skill |
-| Specialist prompt section | Full text or summary + local file pointer in delegation instructions | Full body in the workspace role skill handed to a Pi specialist | Full body in the workspace role skill passed to a Codex subagent thread |
-| Auxiliary role | `.claude/agents/<name>.md` | Additional role skill, body only | Additional role skill, body only |
+| Gate, principle, advisory source, required spec section | Composed `.system2/claude-code/orchestrator.md` | Composed workflow prompt | Composed orchestrator skill |
+| Specialist prompt section | Full text or summary + local file pointer in delegation instructions | Full body in the workspace role skill handed to a Pi specialist | Full body in a Codex role skill or Antigravity agent file |
+| Auxiliary role | `.claude/agents/<name>.md` | Additional role skill, body only | Codex role skill or Antigravity agent file |
 | Agent tool or hook declaration | Deferred | Deferred | Deferred |
-| MCP or permission declaration | Suggestion in `CLAUDE.md`, not registration | Deferred | Deferred |
+| MCP or permission declaration | Suggestion in the orchestrator, not registration | Deferred | Deferred |
 
 The host controls execution, tools, and trust. A required spec section is an instruction to the workflow, not a change to an existing spec or a programmatic check. Do not describe advisory guidance as enforced policy.
 

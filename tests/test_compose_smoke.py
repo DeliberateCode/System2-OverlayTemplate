@@ -13,14 +13,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SYSTEM2 = Path(os.environ.get("SYSTEM2_ROOT", ROOT.parent / "System2")).resolve()
 STARTER = ROOT / "plugin"
 REFERENCE = ROOT / "examples/schema-reference"
-TARGETS = ("claude-code", "pi", "codex")
+TARGETS = ("claude-code", "pi", "codex", "antigravity")
 # Project-relative artifacts written by the workspace commands (not package builds).
 WORKFLOWS = {
-    "claude-code": "CLAUDE.md",
+    "claude-code": ".system2/claude-code/orchestrator.md",
     "pi": ".system2/pi/.pi/prompts/system2.md",
     "codex": ".system2/codex/skills/system2/SKILL.md",
+    "antigravity": ".system2/antigravity/skills/system2/SKILL.md",
 }
-SKILLS = {"pi": ".system2/pi/.pi/skills", "codex": ".system2/codex/skills"}
+ROLE_PATHS = {
+    "pi": ".system2/pi/.pi/skills/system2-role-{role}/SKILL.md",
+    "codex": ".system2/codex/skills/system2-role-{role}/SKILL.md",
+    "antigravity": ".system2/antigravity/agents/{role}.md",
+}
 
 
 def manifest(source):
@@ -106,7 +111,7 @@ class CompositionTest(unittest.TestCase):
         for num, gate in orchestrator.get("gates", {}).items():
             gate_text = workflow.split(f"- Gate {num} (", 1)[1].split("- Gate ", 1)[0]
             for entry in gate["consultation"]:
-                # Pi and Codex indent continuation lines in the gate checklist.
+                # Pi, Codex, and Antigravity indent continuation lines in the gate checklist.
                 body = (source / entry["content_file"]).read_text().strip()
                 self.assertTrue(body, entry["content_file"])
                 for line in body.splitlines():
@@ -124,7 +129,7 @@ class CompositionTest(unittest.TestCase):
                     body = (source / relative).read_text().strip()
                     self.assertTrue(body, relative)
                     if target != "claude-code":
-                        role_file = Path(SKILLS[target], f"system2-role-{role}/SKILL.md")
+                        role_file = Path(ROLE_PATHS[target].format(role=role))
                         self.assertIn(role_file.as_posix(), workflow)
                         self.assertIn(body, (self.project / role_file).read_text())
                     elif entry.get("inline", False):
@@ -138,19 +143,27 @@ class CompositionTest(unittest.TestCase):
             definition = (source / aux["agent_file"]).read_text()
             if target == "claude-code":
                 dest = Path(".claude/agents", aux["name"] + ".md")
-                self.assertEqual(definition, (self.project / dest).read_text())
             else:
-                dest = Path(SKILLS[target], f"system2-role-{aux['name']}/SKILL.md")
-                skill = (self.project / dest).read_text()
-                self.assertIn(definition.split("---", 2)[2].strip(), skill)
-                self.assertNotIn("\ntools:", skill)
+                dest = Path(ROLE_PATHS[target].format(role=aux["name"]))
+            rendered = (self.project / dest).read_text()
+            self.assertIn(definition.split("---", 2)[2].strip(), rendered)
+            if target == "claude-code":
+                for line in definition.split("---", 2)[1].splitlines():
+                    if line.startswith(("name:", "tools:")):
+                        self.assertIn(line, rendered.splitlines())
+            elif target == "antigravity":
+                self.assertIn("subagent: true", rendered.splitlines())
+                self.assertIn("mainAgent: false", rendered.splitlines())
+            else:
+                self.assertNotIn("\ntools:", rendered)
             self.assertIn(dest.as_posix(), workflow)
         if source == REFERENCE:
             for suggestion in (c["mcp_servers"][0]["name"], c["permissions"][0]["tool"]):
                 self.assertEqual(suggestion in workflow, target == "claude-code", suggestion)
 
     def exercise(self, source):
-        caller_files = {"AGENTS.md": "Caller-owned instructions.\n", ".mcp.json": "{}\n",
+        caller_files = {"CLAUDE.md": "Caller-owned instructions.\n",
+                        "AGENTS.md": "Caller-owned instructions.\n", ".mcp.json": "{}\n",
                         ".claude/settings.json": "{}\n", ".pi/settings.json": "{}\n",
                         ".codex/config.toml": "# Caller-owned settings\n"}
         for path, text in caller_files.items():
@@ -210,7 +223,7 @@ class CompositionTest(unittest.TestCase):
             self.assertEqual(before, snapshot(self.project))
             self.cli(target, "uninstall", name)
             if target == "claude-code":
-                for peer in ("pi", "codex"):
+                for peer in ROLE_PATHS:
                     channel = Path(".system2", peer)
                     self.assertEqual({p.relative_to(channel): v for p, v in before.items() if channel in p.parents},
                                      snapshot(self.project / channel))
@@ -223,8 +236,7 @@ class CompositionTest(unittest.TestCase):
         for path, text in caller_files.items():
             self.assertEqual((self.project / path).read_text(), text, path)
         self.assertEqual({str(p) for p, v in snapshot(self.project).items() if v is not None},
-                         set(caller_files) | {"CLAUDE.md"})  # Claude restores its base.
-        self.assertNotIn(name + "@", (self.project / "CLAUDE.md").read_text())
+                         set(caller_files))
 
     def test_portable_starter(self):
         c = manifest(STARTER)["contributions"]
@@ -250,7 +262,7 @@ class CompositionTest(unittest.TestCase):
                 self.cli(target, "from-lock", "--dry-run")
                 self.assertEqual(before, snapshot(self.project))
                 self.cli(target, "from-lock")
-                dest = cached if target == "claude-code" else Path(SKILLS[target], "system2-role-executor/SKILL.md")
+                dest = cached if target == "claude-code" else Path(ROLE_PATHS[target].format(role="executor"))
                 self.assertIn("Record the recovery fixture revision.", (self.project / dest).read_text())
 
     def test_schema_reference(self):
