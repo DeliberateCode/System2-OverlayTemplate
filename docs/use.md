@@ -60,8 +60,33 @@ $system2:system2-compose --from-lock
 $system2:system2-compose --uninstall overlay-template
 ```
 
+## Antigravity (`agy`)
+
+[Install System2 for Antigravity](https://github.com/DeliberateCode/System2/blob/main/docs/installation/antigravity.md) with Python 3.11+ available. Run this in your terminal:
+
+```sh
+agy plugin install https://github.com/DeliberateCode/System2/tree/main/distributions/antigravity
+```
+
+In an Antigravity conversation in the target project, preview and apply the starter:
+
+```text
+/system2-compose --dry-run /absolute/path/to/checkout/plugin
+/system2-compose /absolute/path/to/checkout/plugin
+```
+
+After approval, start a fresh conversation and invoke `/system2 <task>`. System2 reads `.system2/antigravity/skills/system2/SKILL.md` and uses the composed role guidance when delegating to native subagents.
+
+```text
+/system2-doctor
+/system2-compose --from-lock --dry-run
+/system2-compose --from-lock
+/system2-compose --uninstall overlay-template
+```
+
 ## Reuse and recovery
 
-Pi and Codex maintain separate `.system2/<target>/` trees and locks. Neither target updates `CLAUDE.md` or host settings. Removing the last overlay returns that target to the installed base workflow. If doctor reports stale or missing sources, restore the source path or preview composition with the intended complete overlay set. Do not edit generated prompts, skills, or locks. Start a new conversation after changing the active set.
+Pi, Codex, and Antigravity maintain separate `.system2/<target>/` trees and locks. None of these targets updates `CLAUDE.md` or host settings. Removing the last overlay returns that target to the installed base workflow. If doctor reports stale or missing sources, restore the source path or preview composition with the intended complete overlay set. Do not edit generated prompts, skills, or locks. Start a new conversation after changing the active set.
 
 A project can supply paths using `.system2/overlays.json` (`{"overlays":["../my-overlay/plugin"]}`); this input is not an activation or a lock. Saved profiles share a user-level path store, not the compiled output. Keep source directories available for refresh, and preview the same profile separately in each target. See [System2 overlays and profiles](https://github.com/DeliberateCode/System2/blob/main/docs/overlays.md).
+

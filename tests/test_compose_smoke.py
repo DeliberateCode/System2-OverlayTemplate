@@ -13,14 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 SYSTEM2 = Path(os.environ.get("SYSTEM2_ROOT", ROOT.parent / "System2")).resolve()
 STARTER = ROOT / "plugin"
 REFERENCE = ROOT / "examples/schema-reference"
-TARGETS = ("claude-code", "pi", "codex")
+TARGETS = ("claude-code", "pi", "codex", "antigravity")
 # Project-relative artifacts written by the workspace commands (not package builds).
 WORKFLOWS = {
     "claude-code": "CLAUDE.md",
     "pi": ".system2/pi/.pi/prompts/system2.md",
     "codex": ".system2/codex/skills/system2/SKILL.md",
+    "antigravity": ".system2/antigravity/skills/system2/SKILL.md",
 }
-SKILLS = {"pi": ".system2/pi/.pi/skills", "codex": ".system2/codex/skills"}
+SKILLS = {"pi": ".system2/pi/.pi/skills", "codex": ".system2/codex/skills",
+          "antigravity": ".system2/antigravity/skills"}
 
 
 def manifest(source):
@@ -106,7 +108,7 @@ class CompositionTest(unittest.TestCase):
         for num, gate in orchestrator.get("gates", {}).items():
             gate_text = workflow.split(f"- Gate {num} (", 1)[1].split("- Gate ", 1)[0]
             for entry in gate["consultation"]:
-                # Pi and Codex indent continuation lines in the gate checklist.
+                # Pi, Codex, and Antigravity indent continuation lines in the gate checklist.
                 body = (source / entry["content_file"]).read_text().strip()
                 self.assertTrue(body, entry["content_file"])
                 for line in body.splitlines():
@@ -210,7 +212,7 @@ class CompositionTest(unittest.TestCase):
             self.assertEqual(before, snapshot(self.project))
             self.cli(target, "uninstall", name)
             if target == "claude-code":
-                for peer in ("pi", "codex"):
+                for peer in SKILLS:
                     channel = Path(".system2", peer)
                     self.assertEqual({p.relative_to(channel): v for p, v in before.items() if channel in p.parents},
                                      snapshot(self.project / channel))
@@ -259,3 +261,4 @@ class CompositionTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

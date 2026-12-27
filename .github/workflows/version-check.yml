@@ -14,9 +14,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: DeliberateCode/System2
-          ref: 0dcf7be51f5890e72dbc6647899eaf41e67a0802 # v1.2.0 release commit
+          ref: 8441fbb911ef449f09a87bb62339e16b938bd017 # System2 1.6.3
           path: upstream-system2
           persist-credentials: false
       - run: make test
         env:
           SYSTEM2_ROOT: ${{ github.workspace }}/upstream-system2
+
