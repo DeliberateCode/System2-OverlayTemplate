@@ -15,4 +15,3 @@ Browse the [manifest](system2.overlay.json) alongside its content:
 | `mcp_servers`, `permissions` | A hypothetical index and a read-permission suggestion. Claude renders these as text; Pi, Codex, and Antigravity report them deferred. No executable is provided, no server is started and no permission is granted. |
 
 **Expected preview:** two deferred scopes on Claude; four on Pi, Codex, and Antigravity (one declaration per scope). Deferred means *not applied*, not “installed but inactive.” Don't silence these warnings. Do not register an example server or change host trust settings to make the report look clean. See [Authoring](../../docs/authoring.md) for the portable alternative.
-

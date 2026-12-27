@@ -89,4 +89,3 @@ After approval, start a fresh conversation and invoke `/system2 <task>`. System2
 Pi, Codex, and Antigravity maintain separate `.system2/<target>/` trees and locks. None of these targets updates `CLAUDE.md` or host settings. Removing the last overlay returns that target to the installed base workflow. If doctor reports stale or missing sources, restore the source path or preview composition with the intended complete overlay set. Do not edit generated prompts, skills, or locks. Start a new conversation after changing the active set.
 
 A project can supply paths using `.system2/overlays.json` (`{"overlays":["../my-overlay/plugin"]}`); this input is not an activation or a lock. Saved profiles share a user-level path store, not the compiled output. Keep source directories available for refresh, and preview the same profile separately in each target. See [System2 overlays and profiles](https://github.com/DeliberateCode/System2/blob/main/docs/overlays.md).
-

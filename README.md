@@ -39,4 +39,3 @@ The host controls execution, tools, and trust. A required spec section is an ins
 **Updating from 0.1.x?** `plugin/` and the manifest name `overlay-template` are stable, but their contents have changed from exhaustive placeholders to the rollback starter. A profile or lock pointing there will select the **new starter** on its next approved composition. To study all types, preview `examples/schema-reference/` instead (manifest name `schema-reference`). Review your saved overlay set before reactivating; do not hand-edit a lock. A derived overlay with its own domain content need not overwrite that content or adopt the example rules.
 
 See [Contributing and verification](CONTRIBUTING.md) for the compiler tests and the manual live-harness check. MIT licensed.
-

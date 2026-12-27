@@ -30,4 +30,3 @@ Compiler tests do **not** prove that a live parent handed the right guidance to 
 ## Versioning
 
 `VERSION` is the single release version for both overlay manifests and the optional Claude package/marketplace metadata. Edit it, run `make sync-version`, review the changed manifests and update `CHANGELOG.md`. Do not change `schema_version` when bumping the release. CI runs the read-only sync check and the four-target composition suite.
-

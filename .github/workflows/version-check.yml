@@ -20,4 +20,3 @@ jobs:
       - run: make test
         env:
           SYSTEM2_ROOT: ${{ github.workspace }}/upstream-system2
-
