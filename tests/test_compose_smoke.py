@@ -143,12 +143,19 @@ class CompositionTest(unittest.TestCase):
             definition = (source / aux["agent_file"]).read_text()
             if target == "claude-code":
                 dest = Path(".claude/agents", aux["name"] + ".md")
-                self.assertEqual(definition, (self.project / dest).read_text())
             else:
                 dest = Path(ROLE_PATHS[target].format(role=aux["name"]))
-                skill = (self.project / dest).read_text()
-                self.assertIn(definition.split("---", 2)[2].strip(), skill)
-                self.assertNotIn("\ntools:", skill)
+            rendered = (self.project / dest).read_text()
+            self.assertIn(definition.split("---", 2)[2].strip(), rendered)
+            if target == "claude-code":
+                for line in definition.split("---", 2)[1].splitlines():
+                    if line.startswith(("name:", "tools:")):
+                        self.assertIn(line, rendered.splitlines())
+            elif target == "antigravity":
+                self.assertIn("subagent: true", rendered.splitlines())
+                self.assertIn("mainAgent: false", rendered.splitlines())
+            else:
+                self.assertNotIn("\ntools:", rendered)
             self.assertIn(dest.as_posix(), workflow)
         if source == REFERENCE:
             for suggestion in (c["mcp_servers"][0]["name"], c["permissions"][0]["tool"]):
